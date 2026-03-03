@@ -34,10 +34,7 @@ const nextConfig: NextConfig = {
   // Transpile workspace packages
   transpilePackages: ["@docskit/db"],
 
-  experimental: {
-    // Typed routes for compile-time route safety
-    typedRoutes: true,
-  },
+  experimental: {},
 };
 
 export default nextConfig;

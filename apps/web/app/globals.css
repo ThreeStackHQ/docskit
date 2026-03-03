@@ -1,3 +1,61 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --sidebar-bg: #1e293b;
+  --main-bg: #0f172a;
+  --accent: #06b6d4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Docs content prose styles */
+.docs-content h1 { @apply text-3xl font-bold mb-4 mt-8; }
+.docs-content h2 { @apply text-2xl font-semibold mb-3 mt-6 pb-2 border-b border-gray-200 dark:border-gray-700; }
+.docs-content h3 { @apply text-xl font-semibold mb-2 mt-5; }
+.docs-content h4 { @apply text-lg font-medium mb-2 mt-4; }
+.docs-content p { @apply mb-4 leading-7; }
+.docs-content ul { @apply list-disc list-inside mb-4 space-y-1; }
+.docs-content ol { @apply list-decimal list-inside mb-4 space-y-1; }
+.docs-content li { @apply leading-7; }
+.docs-content a { @apply text-cyan-500 hover:text-cyan-400 underline; }
+.docs-content blockquote { @apply border-l-4 border-cyan-500 pl-4 italic my-4 text-gray-600 dark:text-gray-400; }
+.docs-content pre { @apply rounded-lg bg-gray-900 p-4 overflow-x-auto my-4 text-sm relative; }
+.docs-content code { @apply text-sm font-mono; }
+.docs-content pre code { @apply text-gray-100; }
+.docs-content :not(pre) > code { @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-cyan-600 dark:text-cyan-400; }
+.docs-content table { @apply w-full border-collapse mb-4; }
+.docs-content th { @apply border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2 text-left font-semibold; }
+.docs-content td { @apply border border-gray-300 dark:border-gray-700 px-4 py-2; }
+.docs-content hr { @apply my-8 border-gray-200 dark:border-gray-700; }
+.docs-content img { @apply rounded-lg my-4 max-w-full; }
+
+/* Copy button on code blocks */
+.code-block-wrapper { @apply relative; }
+.copy-btn {
+  @apply absolute top-2 right-2 px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 rounded transition-colors;
+}
+
+/* Skeleton pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.skeleton { animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
