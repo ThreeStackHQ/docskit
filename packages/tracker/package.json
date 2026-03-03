@@ -1,0 +1,13 @@
+{
+  "name": "@docskit/tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Analytics tracker for DocsKit documentation sites",
+  "main": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
