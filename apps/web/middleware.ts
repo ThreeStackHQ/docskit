@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { auth } from "@/auth";
+import { rateLimit, getClientIp } from "@/lib/rate-limit";
 
 const CSP = [
   "default-src 'self'",
@@ -48,6 +49,22 @@ export default auth(function middleware(request: NextRequest) {
     host.startsWith("127.0.0.1");
 
   if (!isNative && !pathname.startsWith("/docs/public")) {
+    // SEC-001: Rate limit public doc rendering — 60 req/min per IP (anti-scraping)
+    const ip = getClientIp(request);
+    const rl = rateLimit(`docs:${ip}`, { limit: 60, windowMs: 60_000 });
+    if (!rl.ok) {
+      return new NextResponse(
+        JSON.stringify({ error: "Too many requests. Please slow down." }),
+        {
+          status: 429,
+          headers: {
+            "Content-Type": "application/json",
+            "Retry-After": String(rl.retryAfter),
+          },
+        }
+      );
+    }
+
     const url = request.nextUrl.clone();
     url.pathname = "/docs/public";
     url.searchParams.set("domain", host);

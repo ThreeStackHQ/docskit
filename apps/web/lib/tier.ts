@@ -6,9 +6,9 @@ export interface PlanLimits {
 }
 
 export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
-  free: { sites: 1, pages: 20 },
-  pro: { sites: 5, pages: -1 },
-  team: { sites: -1, pages: -1 },
+  free: { sites: 1, pages: 10 },   // Free: 1 site, 10 pages
+  pro: { sites: 5, pages: -1 },    // Starter/Pro: 5 sites, unlimited pages
+  team: { sites: -1, pages: -1 },  // Pro/Team: unlimited sites, unlimited pages
 };
 
 const PRICE_MAP: Record<string, Plan> = {
