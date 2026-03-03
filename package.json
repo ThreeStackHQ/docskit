@@ -1,10 +1,6 @@
 {
   "name": "docskit",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -20,5 +16,12 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "npm@10.9.2"
+  "packageManager": "pnpm@10.29.2",
+  "pnpm": {
+    "overrides": {
+      "drizzle-orm": "0.36.4",
+      "@types/react": "19.1.0",
+      "@types/react-dom": "19.1.0"
+    }
+  }
 }

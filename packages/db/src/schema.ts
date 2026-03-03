@@ -15,11 +15,10 @@ import { relations } from "drizzle-orm";
 // ---------------------------------------------------------------------------
 
 /** pgvector type for AI embeddings */
-const vector = customType<{ data: number[]; driverData: string }>({
-  dataType(config?: { dimensions?: number }) {
-    return config?.dimensions
-      ? `vector(${config.dimensions})`
-      : "vector";
+const vector = customType<{ data: number[]; driverData: string; config: { dimensions?: number } }>({
+  dataType(config) {
+    const cfg = config as { dimensions?: number } | undefined;
+    return cfg?.dimensions ? `vector(${cfg.dimensions})` : "vector";
   },
   toDriver(value: number[]): string {
     return `[${value.join(",")}]`;
